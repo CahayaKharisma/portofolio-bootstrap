@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <!-- Pengaturan karakter dan tampilan responsif di berbagai ukuran layar -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cahaya Kharisma Aulia — Portfolio</title>
+
+    <!-- Import Google Fonts: Playfair Display (Judul) & Plus Jakarta Sans (Teks Isi) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Import Bootstrap 5.3 CSS melalui CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <!-- Import Bootstrap Icons melalui CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Menghubungkan file CSS eksternal (style.css) -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ==================== 1. NAVBAR (MENU NAVIGASI ATAS) ==================== -->
+    <nav class="navbar navbar-expand-lg sticky-top navbar-editorial py-3">
+        <div class="container">
+            <!-- Logo / Nama Brand di pojok kiri -->
+            <a class="navbar-brand navbar-brand-custom d-flex align-items-center gap-2" href="#home">
+                <span>CAHAYA<span style="color: var(--dusty-blue);">.</span></span>
+            </a>
+
+            <!-- Tombol Ganti Bahasa (ID / EN) & Tombol Hamburger untuk layar HP -->
+            <div class="d-flex align-items-center gap-2 order-lg-3">
+                <div class="btn-group lang-switcher" role="group" aria-label="Language toggle">
+                    <button type="button" id="btn-id" class="btn btn-lang active" onclick="switchLanguage('id')">ID</button>
+                    <button type="button" id="btn-en" class="btn btn-lang" onclick="switchLanguage('en')">EN</button>
+                </div>
+
+                <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="bi bi-list fs-2" style="color: var(--slate-blue);"></i>
+                </button>
+            </div>
+
+            <!-- Daftar Tautan Navigasi (Atribut data-i18n digunakan untuk terjemahan otomatis) -->
+            <div class="collapse navbar-collapse order-lg-2 justify-content-end me-lg-3" id="navbarNav">
+                <ul class="navbar-nav align-items-lg-center gap-1 mt-3 mt-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="#about" data-i18n="nav_about">Tentang Saya</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="#projects" data-i18n="nav_projects">Proyek</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="#skills" data-i18n="nav_skills">Keahlian</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="#certificate" data-i18n="nav_cert">Sertifikat</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="#contact" data-i18n="nav_contact">Kontak</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== 2. HERO SECTION (PROFIL & SELAMAT DATANG) ==================== -->
+    <section id="home" class="py-5 my-lg-4">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <!-- Kolom Kiri: Foto Profil (pp.jpeg) -->
+                <div class="col-lg-5 text-center">
+                    <div class="profile-frame rounded-4 p-3">
+                        <!-- Atribut onerror menampilkan gambar ilustrasi cadangan jika file pp.jpeg belum ada -->
+                        <img 
+                            src="pp.jpeg" 
+                            alt="Cahaya Kharisma Aulia"
+                            onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22500%22 viewBox=%220 0 400 500%22%3E%3Crect width=%22400%22 height=%22500%22 fill=%22%23EAE3DA%22/%3E%3Ccircle cx=%22200%22 cy=%22185%22 r=%2268%22 fill=%22%236E8B9E%22 opacity=%220.85%22/%3E%3Cpath d=%22M95 410 C95 325, 305 325, 305 410 Z%22 fill=%22%23364B5E%22 opacity=%220.85%22/%3E%3Ctext x=%22200%22 y=%22455%22 font-family=%22sans-serif%22 font-size=%2216%22 font-weight=%22600%22 fill=%22%23364B5E%22 text-anchor=%22middle%22%3ECahaya Kharisma Aulia (pp.jpeg)%3C/text%3E%3C/svg%3E';"
+                        >
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Ucapan Selamat Datang & Perkenalan Singkat -->
+                <div class="col-lg-7 text-center text-lg-start i18n-fade">
+                    <span class="badge rounded-pill badge-welcome px-3 py-2 mb-3 fs-6">
+                        <i class="bi bi-stars me-1"></i>
+                        <span data-i18n="hero_badge">Selamat Datang</span>
+                    </span>
+
+                    <h1 class="display-4 fw-bold mb-2">
+                        CAHAYA KHARISMA AULIA
+                    </h1>
+
+                    <p class="fs-4 fw-semibold mb-3" style="color: var(--dusty-blue);" data-i18n="hero_subtitle">
+                        Siswi SMKN 1 Blitar
+                    </p>
+
+                    <p class="lead mb-4" style="color: var(--body-text); max-width: 600px;" data-i18n="hero_desc">
+                        Selamat datang di ruang portofolio digital saya. Saya mendalami pengembangan web, pembuatan sistem aplikasi kasir, dan perancangan struktur database yang rapi serta terorganisir.
+                    </p>
+
+                    <!-- Tombol Aksi Utama -->
+                    <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3">
+                        <a href="#projects" class="btn btn-slate">
+                            <i class="bi bi-folder2-open me-2"></i>
+                            <span data-i18n="hero_btn_projects">Lihat Proyek</span>
+                        </a>
+                        <a href="#contact" class="btn btn-outline-dusty">
+                            <i class="bi bi-envelope me-2"></i>
+                            <span data-i18n="hero_btn_contact">Hubungi Saya</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. ABOUT ME SECTION (TENTANG SAYA) ==================== -->
+    <section id="about" class="py-5">
+        <div class="container">
+            <div class="card-editorial p-4 p-md-5 i18n-fade">
+                <div class="row align-items-center g-4">
+                    <!-- Judul Bagian & Badge Sekolah -->
+                    <div class="col-lg-4">
+                        <span class="text-uppercase fw-bold small" style="color: var(--dusty-blue); letter-spacing: 0.08em;" data-i18n="about_kicker">
+                            Perkenalan
+                        </span>
+                        <h2 class="h1 fw-bold mt-1 mb-3" data-i18n="about_title">Tentang Saya</h2>
+                        <div class="section-divider mb-3"></div>
+                        <div class="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3" style="background-color: var(--soft-taupe-light); border: 1px solid var(--soft-taupe);">
+                            <i class="bi bi-mortarboard-fill" style="color: var(--slate-blue);"></i>
+                            <span class="fw-semibold small" style="color: var(--slate-blue);" data-i18n="about_school_badge">Siswi SMKN 1 Blitar</span>
+                        </div>
+                    </div>
+
+                    <!-- Deskripsi Lengkap Tentang Saya -->
+                    <div class="col-lg-8">
+                        <p class="fs-5 fw-medium mb-3" style="color: var(--slate-blue);" data-i18n="about_p1">
+                            Halo! Nama saya Cahaya Kharisma Aulia, saya adalah siswi SMKN 1 Blitar yang memiliki ketertarikan kuat di bidang pengembangan perangkat lunak, teknologi web, sistem kasir (Point of Sale), manajemen basis data relasional, serta konfigurasi jaringan komputer.
+                        </p>
+                        <p class="mb-0" style="line-height: 1.75;" data-i18n="about_p2">
+                            Selama menempuh pendidikan di SMKN 1 Blitar, saya aktif melatih kemampuan logika pemrograman dan jaringan melalui studi kasus nyata seperti merancang aplikasi kasir yang praktis, membangun struktur database yang terintegrasi, serta mengelola perangkat jaringan menggunakan Winbox.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. PROJECTS SECTION (DAFTAR PROYEK) ==================== -->
+    <section id="projects" class="py-5">
+        <div class="container i18n-fade">
+            <!-- Header Section Proyek -->
+            <div class="text-center mb-5">
+                <span class="text-uppercase fw-bold small" style="color: var(--dusty-blue); letter-spacing: 0.08em;" data-i18n="projects_kicker">
+                    Hasil Karya
+                </span>
+                <h2 class="h1 fw-bold mt-1 mb-2" data-i18n="projects_title">Proyek Saya</h2>
+                <div class="section-divider mx-auto mb-3"></div>
+                <p class="text-muted mx-auto" style="max-width: 580px;" data-i18n="projects_subtitle">
+                    Beberapa proyek aplikasi dan perancangan sistem yang telah saya kerjakan.
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Kartu Proyek 1: Aplikasi Kasir (kasir.jpeg) -->
+                <div class="col-md-6">
+                    <div class="card card-editorial project-card h-100 overflow-hidden">
+                        <div class="project-img-wrap">
+                            <img 
+                                src="kasir.jpeg" 
+                                class="card-img-top" 
+                                alt="Projek Kasir"
+                                onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22640%22 height=%22400%22 viewBox=%220 0 640 400%22%3E%3Crect width=%22640%22 height=%22400%22 fill=%22%23EAE3DA%22/%3E%3Crect x=%22170%22 y=%2295%22 width=%22300%22 height=%22180%22 rx=%2216%22 fill=%22%23FCFBF8%22 stroke=%22%236E8B9E%22 stroke-width=%223%22/%3E%3Cline x1=%22200%22 y1=%22140%22 x2=%22440%22 y2=%22140%22 stroke=%22%23D6CCC2%22 stroke-width=%224%22/%3E%3Cline x1=%22200%22 y1=%22175%22 x2=%22380%22 y2=%22175%22 stroke=%22%236E8B9E%22 stroke-width=%224%22/%3E%3Cline x1=%22200%22 y1=%22210%22 x2=%22410%22 y2=%22210%22 stroke=%22%23D6CCC2%22 stroke-width=%224%22/%3E%3Ctext x=%22320%22 y=%22325%22 font-family=%22sans-serif%22 font-size=%2218%22 font-weight=%22700%22 fill=%22%23364B5E%22 text-anchor=%22middle%22%3EAplikasi Kasir (kasir.jpeg)%3C/text%3E%3C/svg%3E';"
+                            >
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge badge-dusty rounded-pill px-3 py-1">Point of Sale</span>
+                                <small class="font-monospace text-muted">kasir.jpeg</small>
+                            </div>
+                            <h3 class="h4 fw-bold mb-2" data-i18n="proj1_title">Aplikasi Kasir (Point of Sale)</h3>
+                            <p class="mb-4 flex-grow-1" style="line-height: 1.65;" data-i18n="proj1_desc">
+                                Sistem aplikasi kasir untuk mencatat transaksi penjualan harian, menghitung total belanja serta kembalian secara otomatis, mengelola daftar produk, dan menampilkan ringkasan struk pembayaran dengan antarmuka yang mudah dipahami.
+                            </p>
+                            <div class="d-flex flex-wrap gap-2 pt-2 border-top" style="border-color: var(--soft-taupe-light) !important;">
+                                <span class="tech-pill">HTML & CSS</span>
+                                <span class="tech-pill">Bootstrap 5</span>
+                                <span class="tech-pill">Logika Transaksi</span>
+                                <span class="tech-pill">Struk & Stok</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kartu Proyek 2: Sistem Manajemen Database (database.jpeg) -->
+                <div class="col-md-6">
+                    <div class="card card-editorial project-card h-100 overflow-hidden">
+                        <div class="project-img-wrap">
+                            <img 
+                                src="database.jpeg" 
+                                class="card-img-top" 
+                                alt="Projek Database"
+                                onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22640%22 height=%22400%22 viewBox=%220 0 640 400%22%3E%3Crect width=%22640%22 height=%22400%22 fill=%22%23EAE3DA%22/%3E%3Cellipse cx=%22320%22 cy=%22120%22 rx=%22110%22 ry=%2228%22 fill=%22%236E8B9E%22/%3E%3Cpath d=%22M210 120 v125 c0 16 49 28 110 28 s110-12 110-28 V120%22 fill=%22none%22 stroke=%22%23364B5E%22 stroke-width=%224%22/%3E%3Cpath d=%22M210 182 c0 16 49 28 110 28 s110-12 110-28%22 fill=%22none%22 stroke=%22%23364B5E%22 stroke-width=%223%22/%3E%3Ctext x=%22320%22 y=%22325%22 font-family=%22sans-serif%22 font-size=%2218%22 font-weight=%22700%22 fill=%22%23364B5E%22 text-anchor=%22middle%22%3ESistem Database (database.jpeg)%3C/text%3E%3C/svg%3E';"
+                            >
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge badge-dusty rounded-pill px-3 py-1">Relational Database</span>
+                                <small class="font-monospace text-muted">database.jpeg</small>
+                            </div>
+                            <h3 class="h4 fw-bold mb-2" data-i18n="proj2_title">Sistem Manajemen Database</h3>
+                            <p class="mb-4 flex-grow-1" style="line-height: 1.65;" data-i18n="proj2_desc">
+                                Perancangan basis data relasional yang mencakup pemodelan Entity Relationship Diagram (ERD), pembuatan tabel terstruktur, normalisasi data, serta implementasi operasi CRUD (Create, Read, Update, Delete) untuk menjaga integritas data.
+                            </p>
+                            <div class="d-flex flex-wrap gap-2 pt-2 border-top" style="border-color: var(--soft-taupe-light) !important;">
+                                <span class="tech-pill">MySQL</span>
+                                <span class="tech-pill">Perancangan ERD</span>
+                                <span class="tech-pill">Relasi Tabel</span>
+                                <span class="tech-pill">Query CRUD</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. SKILLS SECTION (KEAHLIAN TANPA PERSENTASE) ==================== -->
+    <section id="skills" class="py-5">
+        <div class="container i18n-fade">
+            <!-- Header Section Keahlian -->
+            <div class="text-center mb-5">
+                <span class="text-uppercase fw-bold small" style="color: var(--dusty-blue); letter-spacing: 0.08em;" data-i18n="skills_kicker">
+                    Kompetensi
+                </span>
+                <h2 class="h1 fw-bold mt-1 mb-2" data-i18n="skills_title">Keahlian</h2>
+                <div class="section-divider mx-auto mb-3"></div>
+                <p class="text-muted mx-auto" style="max-width: 560px;" data-i18n="skills_subtitle">
+                    Daftar keterampilan teknis dan pendukung yang saya kuasai dalam pengembangan aplikasi dan pengolahan data.
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Kategori 1: Pengembangan Web -->
+                <div class="col-md-4">
+                    <div class="card-editorial p-4 h-100">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="skill-icon-box">
+                                <i class="bi bi-code-slash"></i>
+                            </div>
+                            <h3 class="h5 fw-bold mb-0" data-i18n="skill_cat1">Pengembangan Web</h3>
+                        </div>
+                        <ul class="list-unstyled skill-list mb-0">
+                            <li>
+                                <i class="bi bi-check2-circle"></i>
+                                <span>HTML5</span>
+                            </li>
+                            <li>
+                                <i class="bi bi-check2-circle"></i>
+                                <span>CSS3</span>
+                            </li>
+                            <li>
+                                <i class="bi bi-check2-circle"></i>
+                                <span>Bootstrap 5</span>
+                            </li>
+                            <li>
+                                <i class="bi bi-check2-circle"></i>
+                                <span data-i18n="skill_js">JavaScript Dasar</span>
+                            </li>
+                            <li>
+                                <i class="bi bi-check2-circle"></i>
+                                <span data-i18n="skill_ui">Desain Antarmuka Responsif</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Kategori 2: Database, Sistem & Winbox -->
+                <div class="col-md-4">
+                    <div class="card-editorial p-4 h-100">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="skill-icon-box">
+                                <i class="bi bi-database-check"></i>
+                            </div>
+                            <h3 class="h5 fw-bold mb-0" data-i18n="skill_cat2">Database & Sistem</h3>
+                        </div>
+                        <ul class="list-unstyled skill-list mb-0">
+                            <li>
+                                <i class="bi bi-check2-circle"></i>
+                                <span data-i18n="skill_winbox">Winbox — Konfigurasi & Manajemen Jaringan MikroTik</span>
+                            </li>
+                            <li>
+                                <i class="bi bi-check2-circle"></i>
+                                <span>Microsoft Office</span>
+                            </li>
+                            <li>
+                                <i class="bi bi-check2-circle"></i>
+                                <span>Visual Studio Code</span>
+                            </li>
+                            <li>
+                                <i class="bi bi-check2-circle"></i>
+                                <span data-i18n="skill_ps">Problem Solving & Analisis</span>
+                            </li>
+                            <li>
+                                <i class="bi bi-check2-circle"></i>
+                                <span data-i18n="skill_team">Kerja Tim & Komunikasi</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. CERTIFICATE SECTION (SERTIFIKAT) ==================== -->
+    <section id="certificate" class="py-5 mb-4">
+        <div class="container i18n-fade">
+            <div class="text-center mb-5">
+                <span class="text-uppercase fw-bold small" style="color: var(--dusty-blue); letter-spacing: 0.08em;" data-i18n="cert_kicker">
+                    Pencapaian
+                </span>
+                <h2 class="h1 fw-bold mt-1 mb-2" data-i18n="cert_title">Sertifikat</h2>
+                <div class="section-divider mx-auto"></div>
+            </div>
+
+            <div class="card-editorial p-4 p-md-5">
+                <div class="row align-items-center g-4">
+                    <!-- Pratinjau Gambar Sertifikat (Klik untuk membuka modal ukuran penuh) -->
+                    <div class="col-lg-7">
+                        <div class="cert-frame" data-bs-toggle="modal" data-bs-target="#certModal">
+                            <img 
+                                src="sertif.jpeg" 
+                                alt="Sertifikat Cahaya Kharisma Aulia"
+                                onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22700%22 height=%22460%22 viewBox=%220 0 700 460%22%3E%3Crect width=%22700%22 height=%22460%22 fill=%22%23FCFBF8%22/%3E%3Crect x=%2224%22 y=%2224%22 width=%22652%22 height=%22412%22 rx=%2212%22 fill=%22none%22 stroke=%22%236E8B9E%22 stroke-width=%224%22/%3E%3Crect x=%2236%22 y=%2236%22 width=%22628%22 height=%22388%22 rx=%228%22 fill=%22none%22 stroke=%22%23D6CCC2%22 stroke-width=%222%22/%3E%3Ctext x=%22350%22 y=%22150%22 font-family=%22serif%22 font-size=%2232%22 font-weight=%22700%22 fill=%22%23364B5E%22 text-anchor=%22middle%22%3ESERTIFIKAT PENGHARGAAN%3C/text%3E%3Ctext x=%22350%22 y=%22215%22 font-family=%22sans-serif%22 font-size=%2222%22 font-weight=%22600%22 fill=%22%236E8B9E%22 text-anchor=%22middle%22%3ECAHAYA KHARISMA AULIA%3C/text%3E%3Ctext x=%22350%22 y=%22265%22 font-family=%22sans-serif%22 font-size=%2215%22 fill=%22%232C3945%22 text-anchor=%22middle%22%3ESiswi SMKN 1 Blitar • File: sertif.jpeg%3C/text%3E%3Ccircle cx=%22350%22 cy=%22340%22 r=%2230%22 fill=%22%236E8B9E%22 opacity=%220.25%22/%3E%3C/svg%3E';"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Keterangan Sertifikat -->
+                    <div class="col-lg-5">
+                        <span class="badge badge-dusty rounded-pill px-3 py-2 mb-3">
+                            <i class="bi bi-award-fill me-1"></i> sertif.jpeg
+                        </span>
+                        <h3 class="h3 fw-bold mb-3" data-i18n="cert_card_title">
+                            Sertifikat Kompetensi & Pelatihan
+                        </h3>
+                        <p class="mb-4" style="line-height: 1.7;" data-i18n="cert_card_desc">
+                            Dokumentasi sertifikat sebagai bukti partisipasi dan pencapaian kompetensi selama mengikuti kegiatan pembelajaran maupun pelatihan keahlian di SMKN 1 Blitar.
+                        </p>
+                        <button type="button" class="btn btn-slate" data-bs-toggle="modal" data-bs-target="#certModal">
+                            <i class="bi bi-arrows-fullscreen me-2"></i>
+                            <span data-i18n="cert_btn_view">Lihat Penuh</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Bootstrap untuk Menampilkan Gambar Sertifikat Ukuran Penuh -->
+    <div class="modal fade" id="certModal" tabindex="-1" aria-labelledby="certModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content rounded-4 border-0 shadow-lg" style="background-color: var(--elevated-cream);">
+                <div class="modal-header border-bottom" style="border-color: var(--soft-taupe) !important;">
+                    <h5 class="modal-title fw-bold font-serif-editorial" id="certModalLabel" style="color: var(--slate-blue);" data-i18n="cert_modal_title">
+                        Sertifikat — Cahaya Kharisma Aulia
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-3 p-md-4 text-center" style="background-color: var(--warm-cream);">
+                    <img 
+                        src="sertif.jpeg" 
+                        class="img-fluid rounded-3 shadow-sm" 
+                        alt="Sertifikat Cahaya Kharisma Aulia Full"
+                        onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22520%22 viewBox=%220 0 800 520%22%3E%3Crect width=%22800%22 height=%22520%22 fill=%22%23FCFBF8%22/%3E%3Crect x=%2228%22 y=%2228%22 width=%22744%22 height=%22464%22 rx=%2214%22 fill=%22none%22 stroke=%22%236E8B9E%22 stroke-width=%224%22/%3E%3Ctext x=%22400%22 y=%22180%22 font-family=%22serif%22 font-size=%2236%22 font-weight=%22700%22 fill=%22%23364B5E%22 text-anchor=%22middle%22%3ESERTIFIKAT PENGHARGAAN%3C/text%3E%3Ctext x=%22400%22 y=%22250%22 font-family=%22sans-serif%22 font-size=%2224%22 font-weight=%22600%22 fill=%22%236E8B9E%22 text-anchor=%22middle%22%3ECAHAYA KHARISMA AULIA%3C/text%3E%3Ctext x=%22400%22 y=%22305%22 font-family=%22sans-serif%22 font-size=%2216%22 fill=%22%232C3945%22 text-anchor=%22middle%22%3ESiswi SMKN 1 Blitar • File: sertif.jpeg%3C/text%3E%3C/svg%3E';"
+                    >
+                </div>
+                <div class="modal-footer border-top" style="border-color: var(--soft-taupe) !important;">
+                    <button type="button" class="btn btn-outline-dusty py-2 px-4" data-bs-dismiss="modal" data-i18n="modal_close">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 7. CONTACT & FOOTER SECTION (KONTAK) ==================== -->
+    <footer id="contact" class="contact-footer-section pt-5 pb-4 mt-5">
+        <div class="container i18n-fade">
+            <!-- Header Kontak -->
+            <div class="text-center mb-5">
+                <span class="text-uppercase fw-bold small" style="color: var(--soft-taupe); letter-spacing: 0.08em;" data-i18n="contact_kicker">
+                    Mari Terhubung
+                </span>
+                <h2 class="h1 fw-bold mt-1 mb-2 text-white" data-i18n="contact_title">Kontak Saya</h2>
+                <div class="section-divider mx-auto mb-3"></div>
+                <p class="mx-auto mb-0" style="color: var(--soft-taupe-light); max-width: 560px;" data-i18n="contact_subtitle">
+                    Jangan ragu untuk menghubungi saya melalui email maupun Instagram pribadi untuk pertanyaan, diskusi proyek, atau kolaborasi.
+                </p>
+            </div>
+
+            <div class="row g-4 justify-content-center mb-5">
+                <!-- Kartu Kontak Email -->
+                <div class="col-md-6 col-lg-5">
+                    <div class="contact-card-dark p-4 h-100 d-flex flex-column justify-content-between">
+                        <div class="d-flex align-items-start gap-3 mb-4">
+                            <div class="rounded-3 p-3 d-flex align-items-center justify-content-center" style="background-color: var(--dusty-blue); color: #ffffff;">
+                                <i class="bi bi-envelope-fill fs-4"></i>
+                            </div>
+                            <div class="overflow-hidden">
+                                <span class="small text-uppercase fw-bold d-block" style="color: var(--soft-taupe); letter-spacing: 0.05em;">Email</span>
+                                <a href="mailto:c.cahayakharisma11@gmail.com" class="text-white text-decoration-none fw-semibold fs-6 text-break">
+                                    c.cahayakharisma11@gmail.com
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="mailto:c.cahayakharisma11@gmail.com" class="btn btn-dusty-solid flex-grow-1">
+                                <i class="bi bi-send me-1"></i>
+                                <span data-i18n="contact_send_email">Kirim Email</span>
+                            </a>
+                            <button type="button" id="copyEmailBtn" class="btn btn-cream-outline" onclick="copyEmailAddress()">
+                                <i class="bi bi-clipboard me-1"></i>
+                                <span id="copyBtnText" data-i18n="contact_copy_email">Salin Email</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kartu Kontak Instagram -->
+                <div class="col-md-6 col-lg-5">
+                    <div class="contact-card-dark p-4 h-100 d-flex flex-column justify-content-between">
+                        <div class="d-flex align-items-start gap-3 mb-4">
+                            <div class="rounded-3 p-3 d-flex align-items-center justify-content-center" style="background-color: var(--dusty-blue); color: #ffffff;">
+                                <i class="bi bi-instagram fs-4"></i>
+                            </div>
+                            <div>
+                                <span class="small text-uppercase fw-bold d-block" style="color: var(--soft-taupe); letter-spacing: 0.05em;">Instagram</span>
+                                <a href="https://www.instagram.com/chykhrsm?evlk=NzVnZTM0M3pobmN3" target="_blank" rel="noopener noreferrer" class="text-white text-decoration-none fw-semibold fs-5">
+                                    @chykhrsm
+                                </a>
+                            </div>
+                        </div>
+
+                        <div>
+                            <a href="https://www.instagram.com/chykhrsm?evlk=NzVnZTM0M3pobmN3" target="_blank" rel="noopener noreferrer" class="btn btn-dusty-solid w-100">
+                                <i class="bi bi-box-arrow-up-right me-1"></i>
+                                <span data-i18n="contact_open_ig">Buka Instagram</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bagian Bawah Footer (Hak Cipta) -->
+            <div class="pt-4 border-top d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 text-center text-md-start" style="border-color: rgba(214, 204, 194, 0.22) !important;">
+                <p class="mb-0 small" style="color: var(--soft-taupe-light);" data-i18n="footer_copyright">
+                    &copy; 2026 Cahaya Kharisma Aulia. Seluruh hak cipta dilindungi.
+                </p>
+                <p class="mb-0 small" style="color: var(--soft-taupe);" data-i18n="footer_tagline">
+                    Siswi SMKN 1 Blitar • Portofolio Pribadi
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Import Bootstrap 5.3 JS Bundle (dibutuhkan untuk Navbar mobile & Modal) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <!-- Menghubungkan file JavaScript eksternal (script.js) -->
+    <script src="script.js"></script>
+</body>
+</html>

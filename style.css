@@ -1,0 +1,340 @@
+/* ==========================================================================
+   1. VARIABEL PALET WARNA UTAMA
+   Warm Cream, Soft Taupe, Dusty Blue, dan Slate Blue
+   ========================================================================== */
+:root {
+    --warm-cream: #F6F3EE;
+    --elevated-cream: #FCFBF8;
+    --soft-taupe: #D6CCC2;
+    --soft-taupe-light: #EAE3DA;
+    --dusty-blue: #6E8B9E;
+    --dusty-blue-hover: #5A778A;
+    --slate-blue: #364B5E;
+    --slate-blue-dark: #273746;
+    --body-text: #2C3945;
+}
+
+/* ==========================================================================
+   2. PENGATURAN DASAR HALAMAN & TIPOGRAFI
+   ========================================================================== */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px; /* Jarak aman agar judul tidak tertutup sticky navbar */
+}
+
+body {
+    background-color: var(--warm-cream);
+    color: var(--body-text);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+/* Font serif elegan untuk judul utama */
+h1, h2, h3, .font-serif-editorial {
+    font-family: 'Playfair Display', serif;
+    color: var(--slate-blue);
+}
+
+/* ==========================================================================
+   3. NAVBAR & TOMBOL GANTI BAHASA (ID / EN)
+   ========================================================================== */
+.navbar-editorial {
+    background-color: rgba(246, 243, 238, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--soft-taupe);
+}
+
+.navbar-brand-custom {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: 0.04em;
+    color: var(--slate-blue) !important;
+}
+
+.nav-link-custom {
+    color: var(--slate-blue) !important;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 0.5rem 0.9rem !important;
+    border-radius: 0.65rem;
+    transition: all 0.2s ease;
+}
+
+.nav-link-custom:hover,
+.nav-link-custom:focus {
+    color: var(--dusty-blue) !important;
+    background-color: var(--soft-taupe-light);
+}
+
+/* Wadah tombol sakelar bahasa ID / EN */
+.lang-switcher {
+    background-color: var(--soft-taupe-light);
+    border: 1px solid var(--soft-taupe);
+    border-radius: 50rem;
+    padding: 3px;
+}
+
+.btn-lang {
+    border: none;
+    border-radius: 50rem !important;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.3rem 0.85rem;
+    color: var(--slate-blue);
+    background: transparent;
+    transition: all 0.25s ease;
+}
+
+.btn-lang.active {
+    background-color: var(--slate-blue);
+    color: var(--warm-cream);
+    box-shadow: 0 2px 6px rgba(54, 75, 94, 0.2);
+}
+
+/* ==========================================================================
+   4. TOMBOL KUSTOM (SLATE BLUE & DUSTY BLUE)
+   ========================================================================== */
+.btn-slate {
+    background-color: var(--slate-blue);
+    color: var(--warm-cream);
+    border: 1px solid var(--slate-blue);
+    border-radius: 0.85rem;
+    font-weight: 600;
+    padding: 0.7rem 1.45rem;
+    transition: all 0.25s ease;
+}
+
+.btn-slate:hover {
+    background-color: var(--slate-blue-dark);
+    border-color: var(--slate-blue-dark);
+    color: var(--warm-cream);
+    transform: translateY(-2px);
+}
+
+.btn-outline-dusty {
+    background-color: var(--elevated-cream);
+    color: var(--slate-blue);
+    border: 1px solid var(--soft-taupe);
+    border-radius: 0.85rem;
+    font-weight: 600;
+    padding: 0.7rem 1.45rem;
+    transition: all 0.25s ease;
+}
+
+.btn-outline-dusty:hover {
+    background-color: var(--dusty-blue);
+    border-color: var(--dusty-blue);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   5. KARTU KONTEN & BINGKAI FOTO PROFIL
+   ========================================================================== */
+.card-editorial {
+    background-color: var(--elevated-cream);
+    border: 1px solid var(--soft-taupe);
+    border-radius: 1.25rem;
+    box-shadow: 0 10px 30px -12px rgba(54, 75, 94, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.card-editorial:hover {
+    border-color: var(--dusty-blue);
+    box-shadow: 0 18px 36px -12px rgba(54, 75, 94, 0.14);
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Bingkai foto profil (pp.jpeg) dengan efek bayangan berlapis */
+.profile-frame {
+    background-color: var(--elevated-cream);
+    border: 2px solid var(--soft-taupe);
+    box-shadow: 12px 12px 0px var(--soft-taupe-light), 12px 12px 0px 1px var(--dusty-blue);
+    max-width: 340px;
+    margin: 0 auto;
+}
+
+.profile-frame img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 0.85rem;
+}
+
+/* ==========================================================================
+   6. BADGE, TAG TEKNOLOGI, PROYEK & SERTIFIKAT
+   ========================================================================== */
+.badge-dusty {
+    background-color: rgba(110, 139, 158, 0.15);
+    color: var(--slate-blue);
+    border: 1px solid rgba(110, 139, 158, 0.4);
+    font-weight: 600;
+    letter-spacing: 0.03em;
+}
+
+.badge-welcome {
+    background-color: var(--dusty-blue);
+    color: #ffffff;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+}
+
+.tech-pill {
+    background-color: var(--warm-cream);
+    color: var(--slate-blue);
+    border: 1px solid var(--soft-taupe);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.35rem 0.75rem;
+    border-radius: 0.6rem;
+}
+
+/* Gambar proyek dengan efek zoom halus saat kursor diarahkan */
+.project-img-wrap {
+    overflow: hidden;
+    border-bottom: 1px solid var(--soft-taupe);
+    background-color: var(--soft-taupe-light);
+    aspect-ratio: 16 / 10;
+}
+
+.project-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s ease;
+}
+
+.project-card:hover .project-img-wrap img {
+    transform: scale(1.04);
+}
+
+/* Bingkai pratinjau sertifikat (sertif.jpeg) */
+.cert-frame {
+    background-color: var(--warm-cream);
+    border: 2px solid var(--soft-taupe);
+    border-radius: 1rem;
+    padding: 0.75rem;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.25s ease;
+}
+
+.cert-frame:hover {
+    border-color: var(--dusty-blue);
+}
+
+.cert-frame img {
+    width: 100%;
+    max-height: 360px;
+    object-fit: contain;
+    border-radius: 0.65rem;
+}
+
+/* ==========================================================================
+   7. DAFTAR KEAHLIAN (SKILLS LIST) & GARIS PEMBATAS
+   ========================================================================== */
+.skill-icon-box {
+    width: 46px;
+    height: 46px;
+    border-radius: 0.85rem;
+    background-color: var(--soft-taupe-light);
+    color: var(--slate-blue);
+    border: 1px solid var(--soft-taupe);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+}
+
+.skill-list li {
+    padding: 0.55rem 0;
+    border-bottom: 1px dashed var(--soft-taupe);
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-weight: 500;
+}
+
+.skill-list li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.skill-list i {
+    color: var(--dusty-blue);
+    font-size: 1rem;
+}
+
+.section-divider {
+    width: 56px;
+    height: 3px;
+    background-color: var(--dusty-blue);
+    border-radius: 99px;
+}
+
+/* ==========================================================================
+   8. BAGIAN KONTAK & FOOTER (SLATE BLUE GELAP)
+   ========================================================================== */
+.contact-footer-section {
+    background-color: var(--slate-blue);
+    color: var(--warm-cream);
+}
+
+.contact-card-dark {
+    background-color: rgba(252, 251, 248, 0.07);
+    border: 1px solid rgba(214, 204, 194, 0.28);
+    border-radius: 1.25rem;
+    transition: all 0.25s ease;
+}
+
+.contact-card-dark:hover {
+    background-color: rgba(252, 251, 248, 0.12);
+    border-color: var(--dusty-blue);
+    transform: translateY(-3px);
+}
+
+.btn-dusty-solid {
+    background-color: var(--dusty-blue);
+    color: #ffffff;
+    border: none;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    padding: 0.6rem 1.2rem;
+    transition: all 0.2s ease;
+}
+
+.btn-dusty-solid:hover {
+    background-color: var(--dusty-blue-hover);
+    color: #ffffff;
+}
+
+.btn-cream-outline {
+    background-color: transparent;
+    color: var(--warm-cream);
+    border: 1px solid var(--soft-taupe);
+    border-radius: 0.75rem;
+    font-weight: 600;
+    padding: 0.6rem 1.2rem;
+    transition: all 0.2s ease;
+}
+
+.btn-cream-outline:hover {
+    background-color: var(--warm-cream);
+    color: var(--slate-blue);
+}
+
+/* ==========================================================================
+   9. EFEK TRANSISI SAAT PERGANTIAN BAHASA
+   ========================================================================== */
+.i18n-fade {
+    transition: opacity 0.18s ease-in-out;
+}
+
+.i18n-updating {
+    opacity: 0.3;
+}
